@@ -194,6 +194,14 @@
         overflow-wrap: anywhere;
         vertical-align: top;
       }
+      .season-results-row > td {
+        padding: 8px;
+      }
+      .season-results-inline summary {
+        color: #000080;
+        cursor: pointer;
+        font-weight: bold;
+      }
       td,
       th {
         border: 1px solid #bbb;
@@ -12742,13 +12750,13 @@
           ["Jeff Knauf", 1006, 1983],
         ],
         coaches: [
-          ["Kevin O’Toole", "1978–79", "8-18"],
-          ["Jim Mitchell", "1979–86", "72-121"],
-          ["Carl Wenderoth", "1986–90", "72-50"],
-          ["Ken Mueller", "1990–93", "23-62"],
-          ["Jeff Trame", "1993–2004", "181-141"],
-          ["Brad Carr", "2004–16", "188-173"],
-          ["Steve Fromeyer", "2016–26", "147-157"],
+          ["Kevin O’Toole", "1978–79", "8-18", 1],
+          ["Jim Mitchell", "1979–86", "72-121", 7],
+          ["Carl Wenderoth", "1986–90", "72-50", 4],
+          ["Ken Mueller", "1990–93", "23-62", 3],
+          ["Jeff Trame", "1993–04", "181-141", 11],
+          ["Brad Carr", "2004–16", "188-173", 12],
+          ["Steve Fromeyer", "2016–26", "147-157", 10],
         ],
       };
       const $ = (s) => document.querySelector(s);
@@ -12841,16 +12849,33 @@
           .filter((s) => (s.year + " " + s.coach).toLowerCase().includes(q))
           .slice()
           .reverse()
-          .map((s) =>
-            row([
+          .map((s) => {
+            const gameRows = s.games.map((g) =>
+              row([
+                esc(g.date || "—"),
+                esc(g.opponent),
+                esc(g.site),
+                `<span class="result${g.result[0]}">${esc(g.result)}</span>`,
+                esc(g.leader || "—"),
+              ]),
+            );
+            const summaryRow = row([
               `<a onclick="openSeason('${s.year}')"><b>${esc(s.year)}</b></a>`,
               esc(s.coach),
               esc(s.record || "—"),
               s.games.length || "—",
-            ]),
-          );
+            ]);
+            const resultsRow = s.games.length
+              ? `<tr class="season-results-row"><td colspan="4"><details class="season-results-inline"><summary>Show ${s.games.length} game results</summary>${table(
+                  ["DATE", "OPPONENT", "SITE / EVENT", "RESULT", "GAME LEADER"],
+                  gameRows,
+                  "season-game-table",
+                )}</details></td></tr>`
+              : "";
+            return summaryRow + resultsRow;
+          });
         $("#seasonTable").innerHTML = table(
-          ["SEASON", "HEAD COACH", "RECORD", "GAMES"],
+          ["SEASON", "HEAD COACH", "RECORD", "GAMES / RESULTS"],
           rows,
         );
       }
@@ -12946,7 +12971,7 @@
         )}`;
       }
       function coaches() {
-        return `<div class="hero"><h2>Scott Eagles Coaching History</h2></div>${section("All-Time Head Coaches", table(["HEAD COACH", "YEARS", "RECORD"], DATA.coaches.map(row)))}${section("Championship Coaches", `<p><b>Carl Wenderoth:</b> 1989 regional championship, KHSAA Sweet 16 appearance.</p><p><b>Steve Fromeyer:</b> 2017 regional championship, KHSAA Final Four appearance.</p><p><b>Jeff Trame and Brad Carr:</b> Four district championships each.</p>`)}`;
+        return `<div class="hero"><h2>Scott Eagles Coaching History</h2></div>${section("All-Time Head Coaches", table(["HEAD COACH", "YEARS", "SEASONS COACHED", "RECORD"], DATA.coaches.map(([name, years, record, seasons]) => row([name, years, seasons, record]))))}${section("Championship Coaches", `<p><b>Carl Wenderoth:</b> 1989 regional championship, KHSAA Sweet 16 appearance.</p><p><b>Steve Fromeyer:</b> 2017 regional championship, KHSAA Final Four appearance.</p><p><b>Jeff Trame and Brad Carr:</b> Four district championships each.</p>`)}`;
       }
       const originalRender = render;
       render = function () {
