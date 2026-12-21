@@ -166,6 +166,34 @@
         width: 100%;
         font-size: 13px;
       }
+      .season-game-table {
+        table-layout: fixed;
+        min-width: 760px;
+      }
+      .season-game-table th:nth-child(1),
+      .season-game-table td:nth-child(1) {
+        width: 14%;
+      }
+      .season-game-table th:nth-child(2),
+      .season-game-table td:nth-child(2) {
+        width: 24%;
+      }
+      .season-game-table th:nth-child(3),
+      .season-game-table td:nth-child(3) {
+        width: 23%;
+      }
+      .season-game-table th:nth-child(4),
+      .season-game-table td:nth-child(4) {
+        width: 14%;
+      }
+      .season-game-table th:nth-child(5),
+      .season-game-table td:nth-child(5) {
+        width: 25%;
+      }
+      .season-game-table td {
+        overflow-wrap: anywhere;
+        vertical-align: top;
+      }
       td,
       th {
         border: 1px solid #bbb;
@@ -12185,8 +12213,10 @@
               "'": "&#39;",
             })[c],
         );
-      const table = (headers, rows) =>
-        '<div class="tblwrap"><table><thead><tr>' +
+      const table = (headers, rows, className = "") =>
+        '<div class="tblwrap"><table' +
+        (className ? ' class="' + className + '"' : "") +
+        "><thead><tr>" +
         headers.map((h) => "<th>" + h + "</th>").join("") +
         "</tr></thead><tbody>" +
         rows.join("") +
@@ -12288,7 +12318,7 @@
             esc(g.leader || "—"),
           ]),
         );
-        return `<a onclick="show('seasons')">« Back to Season Archive</a><div class="hero" style="margin-top:12px"><h2>${esc(s.year)} Eagles</h2><p><b>Head Coach:</b> ${esc(s.coach)} &nbsp; | &nbsp; <b>Season Record:</b> ${esc(s.record || "Not listed")} &nbsp; | &nbsp; <b>Games Listed:</b> ${s.games.length}</p></div>${section("Season Game Log", s.games.length ? table(["DATE", "OPPONENT", "SITE / EVENT", "RESULT", "GAME LEADER"], rows) : '<div class="empty">Game results are not available for this season.</div>')}`;
+        return `<a onclick="show('seasons')">« Back to Season Archive</a><div class="hero" style="margin-top:12px"><h2>${esc(s.year)} Eagles</h2><p><b>Head Coach:</b> ${esc(s.coach)} &nbsp; | &nbsp; <b>Season Record:</b> ${esc(s.record || "Not listed")} &nbsp; | &nbsp; <b>Games Listed:</b> ${s.games.length}</p></div>${section("Season Game Log", s.games.length ? table(["DATE", "OPPONENT", "SITE / EVENT", "RESULT", "GAME LEADER"], rows, "season-game-table") : '<div class="empty">Game results are not available for this season.</div>')}`;
       }
       function games() {
         return `<div class="sectionhead">Game Results</div><div class="controls"><label for="gameSearch" class="small">Search game results</label><input id="gameSearch" aria-label="Search game results" placeholder="Try: Covington Catholic, Jake Ohmer, 2017..." oninput="filterGames()"><label for="gameSeason" class="small">Season</label><select id="gameSeason" aria-label="Filter by season" onchange="filterGames()"><option value="">All seasons</option>${DATA.seasons
