@@ -161,6 +161,124 @@
         min-width: 190px;
         flex: 1;
       }
+      .season-page {
+        width: 100%;
+      }
+      .season-toolbar {
+        display: flex;
+        align-items: end;
+        gap: 12px;
+        margin: 10px 0;
+        padding: 10px 0;
+        border-top: 1px solid #aaa;
+        border-bottom: 1px solid #aaa;
+      }
+      .season-search-field {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+        flex: 1;
+        min-width: 220px;
+      }
+      .season-toolbar input {
+        box-sizing: border-box;
+        width: 100%;
+        min-height: 38px;
+        border: 1px solid #777;
+        border-radius: 2px;
+        background: #fff;
+        padding: 8px 10px;
+        font:
+          14px "Courier New",
+          Courier,
+          monospace;
+      }
+      #seasonCount {
+        min-width: 120px;
+        padding-bottom: 10px;
+        text-align: right;
+      }
+      .season-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px;
+        width: 100%;
+      }
+      .season-card {
+        display: grid;
+        grid-template-columns: 122px minmax(0, 1fr) 82px;
+        align-items: center;
+        min-height: 64px;
+        border: 1px solid #bbb;
+        background: #fff;
+      }
+      .season-card:nth-child(4n + 1),
+      .season-card:nth-child(4n + 4) {
+        background: #f8f8f8;
+      }
+      .season-card:hover {
+        border-color: #21329c;
+        box-shadow: inset 3px 0 #21329c;
+      }
+      .season-card-year {
+        align-self: stretch;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 100%;
+        border: 0;
+        border-right: 1px solid #ddd;
+        background: #e9edf8;
+        color: #000080;
+        font:
+          bold 17px "Courier New",
+          Courier,
+          monospace;
+        font-weight: bold;
+        text-align: center;
+        cursor: pointer;
+      }
+      .season-card-year:hover {
+        background: #21329c;
+        color: #fff;
+      }
+      .season-card-info {
+        min-width: 0;
+        padding: 8px 10px;
+        line-height: 1.25;
+      }
+      .season-card-coach {
+        display: block;
+        overflow-wrap: anywhere;
+        color: #333;
+        font-size: 12px;
+      }
+      .season-card-record {
+        display: block;
+        margin-top: 4px;
+        color: #111;
+        font-size: 14px;
+        font-weight: bold;
+      }
+      .season-card-games {
+        border-left: 1px solid #ddd;
+        color: #555;
+        font-size: 11px;
+        line-height: 1.15;
+        text-align: center;
+      }
+      .season-card-games b {
+        display: block;
+        color: #000;
+        font-size: 16px;
+      }
+      .season-empty {
+        grid-column: 1 / -1;
+        border: 1px solid #bbb;
+        background: #fff;
+        padding: 18px;
+        text-align: center;
+      }
       table {
         border-collapse: collapse;
         width: 100%;
@@ -261,6 +379,25 @@
       @media (max-width: 650px) {
         .mast h1 {
           font-size: 22px;
+        }
+        .season-toolbar {
+          align-items: stretch;
+          flex-direction: column;
+          gap: 6px;
+        }
+        .season-search-field {
+          min-width: 0;
+        }
+        #seasonCount {
+          min-width: 0;
+          padding: 0;
+          text-align: left;
+        }
+        .season-grid {
+          grid-template-columns: 1fr;
+        }
+        .season-card {
+          grid-template-columns: 112px minmax(0, 1fr) 68px;
         }
         .nav {
           display: grid;
@@ -12840,43 +12977,37 @@
         return `<div class="directory"><div class="season-links">${links}</div><hr><p><b>Records</b></p><p><a href="#records" onclick="show('records');return false">Individual Records</a> &bull; <a href="#coaches" onclick="show('coaches');return false">Coaching Records</a> &bull; <a href="#games" onclick="show('games');return false">All-Time Game Results</a></p><p><a href="Scott-Basketball-Record-Book.pdf" target="_blank">Scott Basketball Record Book (PDF)</a></p></div>`;
       }
       function seasons() {
-        return `<div class="sectionhead">Year-by-Year Records</div><div class="controls"><label for="seasonSearch" class="small">Filter seasons or coaches</label><input id="seasonSearch" aria-label="Filter seasons or coaches" placeholder="Try: 2017 or Brad Carr" oninput="filterSeasons()"></div><div id="seasonTable"></div>`;
+        return `<div class="season-page"><div class="sectionhead">Year-by-Year Records</div><div class="season-toolbar"><div class="season-search-field"><label for="seasonSearch" class="small">Filter seasons or coaches</label><input id="seasonSearch" aria-label="Filter seasons or coaches" placeholder="Try: 2017 or Brad Carr" oninput="filterSeasons()"></div><div id="seasonCount" class="small"></div></div><div id="seasonTable"></div></div>`;
       }
       function filterSeasons() {
         let q = ($("#seasonSearch")?.value || "").toLowerCase();
-        let rows = DATA.seasons
+        let matches = DATA.seasons
           .filter((s) => (s.year + " " + s.coach).toLowerCase().includes(q))
           .slice()
-          .reverse()
-          .map((s) => {
-            const gameRows = s.games.map((g) =>
-              row([
-                esc(g.date || "—"),
-                esc(g.opponent),
-                esc(g.site),
-                `<span class="result${g.result[0]}">${esc(g.result)}</span>`,
-                esc(g.leader || "—"),
-              ]),
-            );
-            const summaryRow = row([
-              `<a onclick="openSeason('${s.year}')"><b>${esc(s.year)}</b></a>`,
-              esc(s.coach),
-              esc(s.record || "—"),
-              s.games.length || "—",
-            ]);
-            const resultsRow = s.games.length
-              ? `<tr class="season-results-row"><td colspan="4"><details class="season-results-inline"><summary>Show ${s.games.length} game results</summary>${table(
-                  ["DATE", "OPPONENT", "SITE / EVENT", "RESULT", "GAME LEADER"],
-                  gameRows,
-                  "season-game-table",
-                )}</details></td></tr>`
-              : "";
-            return summaryRow + resultsRow;
-          });
-        $("#seasonTable").innerHTML = table(
-          ["SEASON", "HEAD COACH", "RECORD", "GAMES / RESULTS"],
-          rows,
-        );
+          .reverse();
+        $("#seasonCount").textContent =
+          `${matches.length} ${matches.length === 1 ? "season" : "seasons"}${q ? " found" : ""}`;
+        if (!matches.length) {
+          $("#seasonTable").innerHTML =
+            '<div class="season-grid"><div class="season-empty">No seasons match this filter.</div></div>';
+          return;
+        }
+        $("#seasonTable").innerHTML =
+          '<div class="season-grid">' +
+          matches
+            .map(
+              (s) =>
+                `<article class="season-card">
+                  <button type="button" class="season-card-year" aria-label="View ${esc(s.year)} season" onclick="openSeason('${s.year}')">${esc(s.year)}</button>
+                  <div class="season-card-info">
+                    <span class="season-card-coach">${esc(s.coach)}</span>
+                    <span class="season-card-record">${esc(s.record || "Record not listed")}</span>
+                  </div>
+                  <div class="season-card-games"><b>${s.games.length || "—"}</b>${s.games.length === 1 ? "game" : "games"}</div>
+                </article>`,
+            )
+            .join("") +
+          "</div>";
       }
       let selected = "2016-17";
       function openSeason(y) {
