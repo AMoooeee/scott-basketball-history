@@ -430,18 +430,42 @@
         }
       }
       .season-links {
+        display: grid;
+        grid-template-columns: repeat(8, minmax(0, 1fr));
         text-align: center;
         line-height: 1.45;
         margin: 8px auto 12px;
         max-width: 900px;
         font-size: 15px;
       }
-      .season-links a {
+      .season-link {
+        position: relative;
         white-space: nowrap;
       }
       .year-dot {
+        position: absolute;
+        right: -3px;
         color: #000;
-        padding: 0 1px;
+      }
+      .season-link:nth-child(8n) .year-dot,
+      .season-link:last-child .year-dot {
+        display: none;
+      }
+      @media (max-width: 650px) {
+        .season-links {
+          grid-template-columns: repeat(4, minmax(0, 1fr));
+        }
+        .season-link:nth-child(4n) .year-dot {
+          display: none;
+        }
+      }
+      @media (max-width: 360px) {
+        .season-links {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+        .season-link:nth-child(2n) .year-dot {
+          display: none;
+        }
       }
       .directory h3 {
         text-align: center;
@@ -13408,9 +13432,9 @@
         const links = years
           .map(
             (y) =>
-              `<a href="#season-${y}" onclick="openSeason('${y}');return false">${y.replace("-", "–")}</a>`,
+              `<span class="season-link"><a href="#season-${y}" onclick="openSeason('${y}');return false">${y.replace("-", "–")}</a><span class="year-dot" aria-hidden="true">&bull;</span></span>`,
           )
-          .join(' <span class="year-dot">&bull;</span> ');
+          .join("");
         return `<div class="directory"><div class="season-links">${links}</div><hr><p><b>Records</b></p><p><a href="#records" onclick="show('records');return false">Individual Records</a> &bull; <a href="#coaches" onclick="show('coaches');return false">Coaching Records</a> &bull; <a href="#games" onclick="show('games');return false">All-Time Game Results</a></p><p><a href="Scott-Basketball-Record-Book.pdf" target="_blank">Scott Basketball Record Book (PDF)</a></p></div>`;
       }
       function seasons() {
