@@ -284,31 +284,12 @@
         width: 100%;
         font-size: 13px;
       }
-      .season-game-table {
-        table-layout: fixed;
+      .wrap:has(.season-game-table) {
+        max-width: none;
       }
-      .season-game-table th:nth-child(1),
-      .season-game-table td:nth-child(1) {
-        width: 12%;
-      }
-      .season-game-table th:nth-child(2),
-      .season-game-table td:nth-child(2) {
-        width: 22%;
-      }
-      .season-game-table th:nth-child(3),
-      .season-game-table td:nth-child(3) {
-        width: 34%;
-      }
-      .season-game-table th:nth-child(4),
-      .season-game-table td:nth-child(4) {
-        width: 12%;
-      }
-      .season-game-table th:nth-child(5),
-      .season-game-table td:nth-child(5) {
-        width: 20%;
-      }
+      .season-game-table th,
       .season-game-table td {
-        overflow-wrap: anywhere;
+        white-space: nowrap;
         vertical-align: top;
       }
       .season-results-row > td {
