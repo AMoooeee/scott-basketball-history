@@ -13110,6 +13110,195 @@
               },
             ],
           },
+          {
+            year: "2026-27",
+            coach: "Steve Fromeyer",
+            record: "4-6 (through Dec. 20)",
+            games: [
+              {
+                date: "Dec. 1, 2026",
+                opponent: "Holmes",
+                site: "Home",
+                result: "W, 90-65",
+                leader: "",
+              },
+              {
+                date: "Dec. 3, 2026",
+                opponent: "Newport Central Catholic",
+                site: "Away",
+                result: "L, 53-66",
+                leader: "",
+              },
+              {
+                date: "Dec. 6, 2026",
+                opponent: "Archbishop Alter (Ohio)",
+                site: "Neutral -- Ohio Valley Hoops Classic, Mason, Ohio",
+                result: "L, 51-81",
+                leader: "",
+              },
+              {
+                date: "Dec. 8, 2026",
+                opponent: "Boone County",
+                site: "Home",
+                result: "W, 93-70",
+                leader: "",
+              },
+              {
+                date: "Dec. 9, 2026",
+                opponent: "Beechwood",
+                site: "Away",
+                result: "L, 52-73",
+                leader: "",
+              },
+              {
+                date: "Dec. 12, 2026",
+                opponent: "Mason County",
+                site: "Away -- Murph Classic",
+                result: "W, 90-73",
+                leader: "",
+              },
+              {
+                date: "Dec. 15, 2026",
+                opponent: "Springboro (Ohio)",
+                site: "Away",
+                result: "L, 38-77",
+                leader: "",
+              },
+              {
+                date: "Dec. 16, 2026",
+                opponent: "Pendleton County",
+                site: "Home",
+                result: "L, 55-69",
+                leader: "",
+              },
+              {
+                date: "Dec. 19, 2026",
+                opponent: "Cooper",
+                site: "Home -- Winter Classic",
+                result: "L, 43-68",
+                leader: "",
+              },
+              {
+                date: "Dec. 20, 2026",
+                opponent: "Conner",
+                site: "Home -- Winter Classic",
+                result: "W, 82-75",
+                leader: "",
+              },
+              {
+                date: "Dec. 23, 2026",
+                opponent: "St. Henry",
+                site: "Home",
+                result: "Scheduled",
+                leader: "",
+              },
+              {
+                date: "Dec. 29, 2026",
+                opponent: "Clark Montessori (Ohio)",
+                site: "Neutral -- St. Bernard Tournament, Ohio",
+                result: "Scheduled",
+                leader: "",
+              },
+              {
+                date: "Dec. 30, 2026",
+                opponent: "TBA",
+                site: "Neutral -- St. Bernard Tournament, Ohio",
+                result: "Scheduled",
+                leader: "",
+              },
+              {
+                date: "Jan. 5, 2027",
+                opponent: "Calvary Christian",
+                site: "Home",
+                result: "Scheduled",
+                leader: "",
+              },
+              {
+                date: "Jan. 6, 2027",
+                opponent: "Dixie Heights",
+                site: "Away",
+                result: "Scheduled",
+                leader: "",
+              },
+              {
+                date: "Jan. 8, 2027",
+                opponent: "Lloyd Memorial",
+                site: "Away",
+                result: "Scheduled",
+                leader: "",
+              },
+              {
+                date: "Jan. 11, 2027",
+                opponent: "Community Christian Academy",
+                site: "Home",
+                result: "Scheduled",
+                leader: "",
+              },
+              {
+                date: "Jan. 14, 2027",
+                opponent: "Campbell County",
+                site: "Home",
+                result: "Scheduled",
+                leader: "",
+              },
+              {
+                date: "Jan. 16, 2027",
+                opponent: "La Salette Academy (Ill.)",
+                site: "Neutral -- CCA Classic",
+                result: "Scheduled",
+                leader: "",
+              },
+              {
+                date: "Jan. 18, 2027",
+                opponent: "Harrison County",
+                site: "Home",
+                result: "Scheduled",
+                leader: "",
+              },
+              {
+                date: "Jan. 22, 2027",
+                opponent: "Augusta",
+                site: "Away",
+                result: "Scheduled",
+                leader: "",
+              },
+              {
+                date: "Jan. 29, 2027",
+                opponent: "Bishop Brossart",
+                site: "Away",
+                result: "Scheduled",
+                leader: "",
+              },
+              {
+                date: "Feb. 8, 2027",
+                opponent: "Walton-Verona",
+                site: "Away",
+                result: "Scheduled",
+                leader: "",
+              },
+              {
+                date: "Feb. 12, 2027",
+                opponent: "Simon Kenton",
+                site: "Home",
+                result: "Scheduled",
+                leader: "",
+              },
+              {
+                date: "Feb. 16, 2027",
+                opponent: "Holy Cross (Cov.)",
+                site: "Home -- date unconfirmed",
+                result: "Scheduled",
+                leader: "",
+              },
+              {
+                date: "Feb. 18, 2027",
+                opponent: "Bourbon County",
+                site: "Away",
+                result: "Scheduled",
+                leader: "",
+              },
+            ],
+          },
         ],
         leaders: [
           ["Jake Ohmer", 2705, 2017],
@@ -13273,7 +13462,11 @@
             esc(g.leader || "—"),
           ]),
         );
-        return `<a onclick="show('seasons')">« Back to Season Archive</a><div class="hero" style="margin-top:12px"><h2>${esc(s.year)} Eagles</h2><p><b>Head Coach:</b> ${esc(s.coach)} &nbsp; | &nbsp; <b>Season Record:</b> ${esc(s.record || "Not listed")} &nbsp; | &nbsp; <b>Games Listed:</b> ${s.games.length}</p></div>${section("Season Game Log", s.games.length ? table(["DATE", "OPPONENT", "SITE / EVENT", "RESULT", "GAME LEADER"], rows, "season-game-table") : '<div class="empty">Game results are not available for this season.</div>')}`;
+        const scheduleNote =
+          s.year === "2026-27"
+            ? `<p>Schedule and results as reported through Dec. 22, 2026; future games may change. Sources: <a href="https://kyhssports.com/boys-basketball/team/scott">Kentucky High School Sports Scoreboard</a>, <a href="https://www.maxpreps.com/ky/covington/scott-eagles/basketball/schedule/">MaxPreps</a>, and <a href="https://kyticker.com/team/153/holy-cross-covington">KyTicker</a>. Sources list both Feb. 2 and Feb. 16 for Holy Cross; the date needs confirmation.</p>`
+            : "";
+        return `<a onclick="show('seasons')">« Back to Season Archive</a><div class="hero" style="margin-top:12px"><h2>${esc(s.year)} Eagles</h2><p><b>Head Coach:</b> ${esc(s.coach)} &nbsp; | &nbsp; <b>Season Record:</b> ${esc(s.record || "Not listed")} &nbsp; | &nbsp; <b>Games Listed:</b> ${s.games.length}</p></div>${scheduleNote}${section("Season Game Log", s.games.length ? table(["DATE", "OPPONENT", "SITE / EVENT", "RESULT", "GAME LEADER"], rows, "season-game-table") : '<div class="empty">Game results are not available for this season.</div>')}`;
       }
       function games() {
         return `<div class="sectionhead">Game Results</div><div class="controls"><label for="gameSearch" class="small">Search game results</label><input id="gameSearch" aria-label="Search game results" placeholder="Try: Covington Catholic, Jake Ohmer, 2017..." oninput="filterGames()"><label for="gameSeason" class="small">Season</label><select id="gameSeason" aria-label="Filter by season" onchange="filterGames()"><option value="">All seasons</option>${DATA.seasons
