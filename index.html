@@ -475,17 +475,23 @@
     
       .opponent-table td { vertical-align: top; }
       .opponent-table { table-layout: fixed; }
-      .opponent-table > thead > tr > th:first-child { width: 80%; }
-      .opponent-table > thead > tr > th:last-child { width: 20%; }
+      .opponent-table > thead > tr > th:first-child { width: 95%; }
+      .opponent-table > thead > tr > th:last-child { width: 5%; }
       .opponent-table > tbody > tr > th:first-child,
-      .opponent-table > tbody > tr > td:first-child { width: 80%; }
+      .opponent-table > tbody > tr > td:first-child { width: 95%; }
       .opponent-table > tbody > tr > th:last-child,
-      .opponent-table > tbody > tr > td:last-child { width: 20%; }
+      .opponent-table > tbody > tr > td:last-child { width: 5%; }
       .opponent-table > tbody > tr > td:last-child { white-space: nowrap; }
       .opponent-table summary { color: #000080; cursor: pointer; font-weight: bold; padding: 3px 0; }
       .opponent-table details[open] summary { margin-bottom: 8px; }
-      .opponent-games { margin: 8px 0; }
-      .opponent-games th, .opponent-games td { vertical-align: top; overflow-wrap: anywhere; }
+      .opponent-games { table-layout: fixed; margin: 8px 0; }
+      .opponent-games th, .opponent-games td { vertical-align: top; white-space: nowrap; }
+      .opponent-games th:nth-child(1),
+      .opponent-games td:nth-child(1) { width: 20%; }
+      .opponent-games th:nth-child(2),
+      .opponent-games td:nth-child(2) { width: 70%; }
+      .opponent-games th:nth-child(3),
+      .opponent-games td:nth-child(3) { width: 10%; }
       .opponent-note { margin: 8px 0; }
     </style>
   </head>
