@@ -475,10 +475,12 @@
     
       .opponent-table td { vertical-align: top; }
       .opponent-table { table-layout: fixed; }
-      .opponent-table th:first-child,
-      .opponent-table td:first-child { width: 80%; }
-      .opponent-table th:last-child,
-      .opponent-table td:last-child { width: 20%; }
+      .opponent-table > thead > tr > th:first-child { width: 80%; }
+      .opponent-table > thead > tr > th:last-child { width: 20%; }
+      .opponent-table > tbody > tr > th:first-child,
+      .opponent-table > tbody > tr > td:first-child { width: 80%; }
+      .opponent-table > tbody > tr > th:last-child,
+      .opponent-table > tbody > tr > td:last-child { width: 20%; }
       .opponent-table > tbody > tr > td:last-child { white-space: nowrap; }
       .opponent-table summary { color: #000080; cursor: pointer; font-weight: bold; padding: 3px 0; }
       .opponent-table details[open] summary { margin-bottom: 8px; }
@@ -13383,6 +13385,14 @@
               "'": "&#39;",
             })[c],
         );
+      const formatOpponentDate = (date) =>
+        /^(\d{1,2})\/(\d{1,2})\/(\d{4})$/.test(date)
+          ? (() => {
+              const [, month, day, year] = date.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/);
+              const months = ["Jan.", "Feb.", "Mar.", "Apr.", "May", "June", "July", "Aug.", "Sept.", "Oct.", "Nov.", "Dec."];
+              return `${months[Number(month) - 1]} ${Number(day)}, ${year}`;
+            })()
+          : date;
       const table = (headers, rows, className = "") =>
         '<div class="tblwrap"><table' +
         (className ? ' class="' + className + '"' : "") +
@@ -13528,7 +13538,7 @@
           const discrepancy = wins !== opponent.wins || losses !== opponent.losses
             ? `<p class="small opponent-note">The listed games total ${wins}–${losses}; the record-book total differs.</p>` : "";
           const gameRows = opponent.games.map((game) => row([
-            esc(game.date), esc(game.site),
+            esc(formatOpponentDate(game.date)), esc(game.site),
             esc(game.result) + (game.note ? `<div class="small">${esc(game.note)}</div>` : ""),
           ]));
           return row([
