@@ -474,6 +474,11 @@
       }
     
       .opponent-table td { vertical-align: top; }
+      .opponent-table { table-layout: fixed; }
+      .opponent-table th:first-child,
+      .opponent-table td:first-child { width: 80%; }
+      .opponent-table th:last-child,
+      .opponent-table td:last-child { width: 20%; }
       .opponent-table > tbody > tr > td:last-child { white-space: nowrap; }
       .opponent-table summary { color: #000080; cursor: pointer; font-weight: bold; padding: 3px 0; }
       .opponent-table details[open] summary { margin-bottom: 8px; }
@@ -13496,7 +13501,7 @@
         );
         const scheduleNote =
           s.year === "2026-27"
-            ? `<p>Schedule and results as reported through Dec. 22, 2026; future games may change. Sources: <a href="https://kyhssports.com/boys-basketball/team/scott">Kentucky High School Sports Scoreboard</a>, <a href="https://www.maxpreps.com/ky/covington/scott-eagles/basketball/schedule/">MaxPreps</a>, and <a href="https://kyticker.com/team/153/holy-cross-covington">KyTicker</a>. Sources list both Feb. 2 and Feb. 16 for Holy Cross; the date needs confirmation.</p>`
+            ? `<p>Schedule and results as reported through Dec. 24, 2026; future games may change. Sources: <a href="https://kyhssports.com/boys-basketball/team/scott">Kentucky High School Sports Scoreboard</a>, <a href="https://www.maxpreps.com/ky/covington/scott-eagles/basketball/schedule/">MaxPreps</a>, and <a href="https://kyticker.com/team/153/holy-cross-covington">KyTicker</a>. Sources list both Feb. 2 and Feb. 16 for Holy Cross; the date needs confirmation.</p>`
             : "";
         return `<a onclick="show('seasons')">« Back to Season Archive</a><div class="hero" style="margin-top:12px"><h2>${esc(s.year)} Eagles</h2><p><b>Head Coach:</b> ${esc(s.coach)} &nbsp; | &nbsp; <b>Season Record:</b> ${esc(s.record || "Not listed")} &nbsp; | &nbsp; <b>Games Listed:</b> ${s.games.length}</p></div>${scheduleNote}${section("Season Game Log", s.games.length ? table(["DATE", "OPPONENT", "SITE / EVENT", "RESULT", "GAME LEADER"], rows, "season-game-table") : '<div class="empty">Game results are not available for this season.</div>')}`;
       }
