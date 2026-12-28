@@ -162,6 +162,38 @@
         min-width: 190px;
         flex: 1;
       }
+      .single-game-records-toolbar {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        margin: 8px 0;
+      }
+      .single-game-records-toolbar select {
+        min-height: 36px;
+        max-width: 100%;
+        border: 1px solid #777;
+        background: #fff;
+        padding: 6px 8px;
+        font:
+          12px "Courier New",
+          Courier,
+          monospace;
+      }
+      .single-game-table th:nth-child(1),
+      .single-game-table td:nth-child(1) {
+        width: 8%;
+        text-align: center;
+      }
+      .single-game-table th:nth-child(4),
+      .single-game-table td:nth-child(4) {
+        width: 12%;
+        text-align: right;
+        white-space: nowrap;
+      }
+      .single-game-table th,
+      .single-game-table td {
+        overflow-wrap: anywhere;
+      }
       .season-page {
         width: 100%;
       }
@@ -13563,18 +13595,84 @@
             ),
           ),
         )}${section(
-          "More Career Records",
-          table(
-            ["CATEGORY", "RECORD HOLDER", "MARK"],
-            [
-              ["Most Games Played", "Jake Ohmer", "126"],
-              ["Most Assists", "Kellen Smith", "639"],
-              ["Most Rebounds", "Chris Haynes", "789"],
-              ["Most 3-Pointers Made", "Jake Ohmer", "278"],
-              ["Most Career Free Throws Made", "Jake Ohmer", "720"],
-            ].map(row),
-          ),
+          "Single Game Records",
+          '<div id="singleGameRecords"><p>Loading single game records...</p></div>',
         )}`;
+      }
+      let singleGameRecordsCache = null;
+      function parseSingleGameRecords(csv) {
+        const categories = [];
+        let current = null;
+        csv.replace(/^\uFEFF/, "").split(/\r?\n/).forEach((line) => {
+          if (!line.trim()) return;
+          const columns = line.split(",");
+          const first = (columns[0] || "").trim();
+          const rest = columns.slice(1).join("").trim();
+          if (first && !rest) {
+            if (first !== "Single Game Records") {
+              current = { name: first, rows: [] };
+              categories.push(current);
+            }
+            return;
+          }
+          if (current && first) {
+            current.rows.push({
+              player: first,
+              opponent: (columns[1] || "").trim(),
+              date: (columns[2] || "").trim(),
+              mark: (columns[3] || "").trim(),
+            });
+          }
+        });
+        return categories;
+      }
+      function renderSingleGameRecords(categories) {
+        const host = $("#singleGameRecords");
+        if (!host) return;
+        if (!categories.length) {
+          host.innerHTML = '<p class="empty">Single game records are unavailable.</p>';
+          return;
+        }
+        const options = categories
+          .map((category) => `<option value="${esc(category.name)}">${esc(category.name)}</option>`)
+          .join("");
+        host.innerHTML =
+          `<div class="single-game-records-toolbar"><label for="singleGameCategory">Record:</label><select id="singleGameCategory">${options}</select></div>` +
+          '<div id="singleGameTable"></div>';
+        const select = $("#singleGameCategory");
+        const update = () => {
+          const category = categories.find((item) => item.name === select.value) || categories[0];
+          $("#singleGameTable").innerHTML = table(
+            ["RANK", "PLAYER", "OPPONENT", "DATE", "MARK"],
+            category.rows.map((record, index) =>
+              row([
+                index + 1,
+                esc(record.player),
+                esc(record.opponent),
+                esc(record.date),
+                esc(record.mark),
+              ]),
+            ),
+            "single-game-table",
+          );
+        };
+        select.onchange = update;
+        update();
+      }
+      async function loadSingleGameRecords() {
+        if (!$("#singleGameRecords")) return;
+        if (!singleGameRecordsCache) {
+          try {
+            const response = await fetch("SHS_Single_Game_Stats.csv", { cache: "no-cache" });
+            if (!response.ok) throw new Error(`CSV request failed: ${response.status}`);
+            singleGameRecordsCache = parseSingleGameRecords(await response.text());
+          } catch (error) {
+            $("#singleGameRecords").innerHTML =
+              '<p class="empty">Single game records could not be loaded.</p>';
+            return;
+          }
+        }
+        renderSingleGameRecords(singleGameRecordsCache);
       }
       function coaches() {
         return `<div class="hero"><h2>Scott Eagles Coaching History</h2></div>${section("All-Time Head Coaches", table(["HEAD COACH", "YEARS", "SEASONS COACHED", "RECORD"], DATA.coaches.map(([name, years, record, seasons]) => row([name, years, seasons, record]))))}${section("Championship Coaches", `<p><b>Carl Wenderoth:</b> 1989 regional championship, KHSAA Sweet 16 appearance.</p><p><b>Steve Fromeyer:</b> 2017 regional championship, KHSAA Final Four appearance.</p><p><b>Jeff Trame and Brad Carr:</b> Four district championships each.</p>`)}`;
@@ -13584,6 +13682,7 @@
         originalRender();
         if (current === "seasons") filterSeasons();
         if (current === "games") filterOpponents();
+        if (current === "records") loadSingleGameRecords();
       };
       syncFromHash();
     </script>
